@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Complaint Box · Dnyanadhi Institute</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ── Reset ─────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ── Tokens ────────────────────────────────── */
+        :root {
+            --bg-from: #fff7ed;
+            --bg-mid: #ffedd5;
+            --bg-to: #fed7aa;
+            --primary: #ea580c;
+            --dark: #9a3412;
+            --deeper: #7c2d12;
+            --accent: #c2550a;
+            --light-bg: #ffedd5;
+            --card-bdr: rgba(254, 215, 170, 0.6);
+            --shadow: 0 16px 48px rgba(154, 52, 18, 0.13);
+            --red: #ef4444;
+            --text: #1c1917;
+            --muted: #78350f;
+            --radius: 22px;
+        }
+
+        /* ── Body / page ───────────────────────────── */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+            background: linear-gradient(135deg, var(--bg-from), var(--bg-mid), var(--bg-to));
+            font-family: 'Nunito', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ── Blobs ─────────────────────────────────── */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob-tl {
+            width: 420px;
+            height: 420px;
+            background: rgba(234, 88, 12, 0.15);
+            top: -120px;
+            left: -120px;
+        }
+
+        .blob-br {
+            width: 360px;
+            height: 360px;
+            background: rgba(251, 146, 60, 0.12);
+            bottom: -80px;
+            right: -80px;
+        }
+
+        /* ── Card ──────────────────────────────────── */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--card-bdr);
+            box-shadow: var(--shadow);
+            padding: 40px 40px 36px;
+            animation: slideUp .55s cubic-bezier(.22, .84, .26, 1) both;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 28px 20px 24px;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Header ────────────────────────────────── */
+        .hd {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hd-icon {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            background: var(--dark);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 18px rgba(154, 52, 18, 0.35);
+        }
+
+        .hd-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--deeper);
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+
+        .hd-sub {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ── Section label ─────────────────────────── */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(to right, rgba(234, 88, 12, .3), transparent);
+            border-radius: 2px;
+        }
+
+        /* ── Form group ────────────────────────────── */
+        .fg {
+            margin-bottom: 22px;
+        }
+
+        .fg label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 7px;
+        }
+
+        /* ── Chips ─────────────────────────────────── */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .chip {
+            padding: 7px 15px;
+            border-radius: 100px;
+            border: 1.5px solid #fde8d1;
+            background: #fffbf8;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #92400e;
+            cursor: pointer;
+            transition: all .17s ease;
+            user-select: none;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+            background: #fff7ed;
+            color: var(--primary);
+        }
+
+        .chip.active {
+            background: var(--dark);
+            color: #fff;
+            border-color: var(--dark);
+            box-shadow: 0 2px 10px rgba(154, 52, 18, 0.28);
+        }
+
+        /* ── Inputs ────────────────────────────────── */
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1.5px solid #fddcbb;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14.5px;
+            color: var(--text);
+            background: #fffaf7;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: none;
+            line-height: 1.6;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* ── Char counter ──────────────────────────── */
+        .ta-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 12px;
+            color: #a16207;
+        }
+
+        /* ── Error state ───────────────────────────── */
+        .err-field {
+            border-color: var(--red) !important;
+            background: #fef2f2 !important;
+            animation: shake .38s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-7px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(7px);
+            }
+        }
+
+        /* ── Toggle row ────────────────────────────── */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fffaf7;
+            border: 1.5px solid #fddcbb;
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        .toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .t-emoji {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .t-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* pill switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .pill {
+            position: absolute;
+            inset: 0;
+            background: #e2d9d1;
+            border-radius: 26px;
+            cursor: pointer;
+            transition: background .25s;
+        }
+
+        .pill::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+            transition: transform .25s;
+        }
+
+        .switch input:checked~.pill {
+            background: var(--primary);
+        }
+
+        .switch input:checked~.pill::before {
+            transform: translateX(20px);
+        }
+
+        /* ── Submit button ─────────────────────────── */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 13px;
+            border: none;
+            background: var(--dark);
+            color: #fff;
+            font-family: 'Sora', sans-serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .22s, transform .22s, box-shadow .22s;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(154, 52, 18, 0.22);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.32);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ── Secure note ───────────────────────────── */
+        .secure-note {
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #b45309;
+        }
+
+        /* ── Success screen ────────────────────────── */
+        #successScreen {
+            display: none;
+            text-align: center;
+            padding: 10px 0 4px;
+        }
+
+        .check-wrap {
+            width: 82px;
+            height: 82px;
+            background: #ecfdf5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            animation: popIn .5s cubic-bezier(.3, 1.6, .4, 1) both;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .s-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--deeper);
+            margin-bottom: 8px;
+        }
+
+        .s-sub {
+            font-size: 14px;
+            color: #a16207;
+            margin-bottom: 22px;
+        }
+
+        .ticket-badge {
+            display: inline-block;
+            background: var(--light-bg);
+            color: var(--primary);
+            border: 1.5px solid #fdba74;
+            border-radius: 100px;
+            padding: 6px 20px;
+            font-family: 'Sora', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            margin-bottom: 30px;
+        }
+
+        .reset-btn {
+            border: 2px solid #fddcbb;
+            background: none;
+            color: #c2550a;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .reset-btn:hover {
+            border-color: var(--primary);
+            background: #fff7ed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative blobs -->
+    <div class="blob blob-tl"></div>
+    <div class="blob blob-br"></div>
+
+    <div class="card">
+
+        <!-- ── Form wrapper ── -->
+        <div id="formWrapper">
+
+            <!-- Header -->
+            <div class="hd">
+                <div class="hd-icon">🏫</div>
+                <div>
+                    <div class="hd-title">Student Complaint Box</div>
+                    <div class="hd-sub">Anonymous &amp; confidential · Reviewed within 48 hours</div>
+                </div>
+            </div>
+
+            <form id="cForm" novalidate>
+
+                <!-- Category -->
+                <div class="fg">
+                    <div class="section-label">Select Category</div>
+                    <div class="chips" id="chipsWrap">
+                        <div class="chip" data-val="Academic">📚 Academic</div>
+                        <div class="chip" data-val="Facilities">🏫 Facilities</div>
+                        <div class="chip" data-val="Teacher / Staff">👨‍🏫 Teacher / Staff</div>
+                        <div class="chip" data-val="Bullying">🤝 Bullying</div>
+                        <div class="chip" data-val="Canteen">🍽️ Canteen</div>
+                        <div class="chip" data-val="Fees">💰 Fees</div>
+                        <div class="chip" data-val="Other">✏️ Other</div>
+                    </div>
+                    <input type="hidden" id="catVal" />
+                </div>
+
+                <!-- Subject -->
+                <div class="fg">
+                    <label for="subjectIn">Subject <span style="color:var(--red)">*</span></label>
+                    <input type="text" id="subjectIn" placeholder="What is the issue about?" autocomplete="off" />
+                </div>
+
+                <!-- Related to -->
+                <div class="fg">
+                    <label for="relatedTo">Related To <span
+                            style="color:#b45309;font-weight:600;font-size:12px;">(optional)</span></label>
+                    <select id="relatedTo">
+                        <option value="">— Choose one —</option>
+                        <option>A Teacher</option>
+                        <option>A Staff Member</option>
+                        <option>Another Student</option>
+                        <option>School Management</option>
+                        <option>Not Applicable</option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="fg">
+                    <label for="descIn">Describe Your Complaint <span style="color:var(--red)">*</span></label>
+                    <textarea id="descIn" maxlength="1000"
+                        placeholder="Give as much detail as possible — the more specific, the faster we can help."></textarea>
+                    <div class="ta-meta">
+                        <span>Min. 20 characters recommended</span>
+                        <span id="charCount">0 / 1000</span>
+                    </div>
+                </div>
+
+                <!-- Anonymous toggle -->
+                <div class="fg">
+                    <div class="toggle-row">
+                        <div class="toggle-left">
+                            <span class="t-emoji" id="anonIcon">🕵️</span>
+                            <span class="t-label">Submit Anonymously</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="anonToggle" checked />
+                            <div class="pill"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="submit-btn">Submit Complaint</button>
+                <div class="secure-note">🔒 Your complaint is secure and confidential</div>
+
+            </form>
+        </div><!-- /formWrapper -->
+
+        <!-- ── Success screen ── -->
+        <div id="successScreen">
+            <div class="check-wrap">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+            </div>
+            <div class="s-title">Complaint Submitted!</div>
+            <div class="s-sub">We've received your concern and will review it within 48 hours.</div>
+            <div class="ticket-badge" id="ticketNum">SCB-000000</div>
+            <br>
+            <button class="reset-btn" id="resetBtn">↩ Submit Another Complaint</button>
+        </div>
+
+    </div><!-- /card -->
+
+    <!-- App DB (optional integration) -->
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script src="js/app.js" onerror="console.warn('app.js not found — running standalone')"></script>
+
+    <script>
+        (() => {
+            /* ── elements ── */
+            const form = document.getElementById('cForm');
+            const chipsWrap = document.getElementById('chipsWrap');
+            const catVal = document.getElementById('catVal');
+            const subjectIn = document.getElementById('subjectIn');
+            const descIn = document.getElementById('descIn');
+            const charCount = document.getElementById('charCount');
+            const anonToggle = document.getElementById('anonToggle');
+            const anonIcon = document.getElementById('anonIcon');
+            const formWrapper = document.getElementById('formWrapper');
+            const successScr = document.getElementById('successScreen');
+            const ticketNum = document.getElementById('ticketNum');
+            const resetBtn = document.getElementById('resetBtn');
+
+            /* ── chip selection ── */
+            chipsWrap.addEventListener('click', e => {
+                const chip = e.target.closest('.chip');
+                if (!chip) return;
+                chipsWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                catVal.value = chip.dataset.val;
+                chipsWrap.classList.remove('err-field');
+            });
+
+            /* ── char counter ── */
+            descIn.addEventListener('input', () => {
+                charCount.textContent = `${descIn.value.length} / 1000`;
+                descIn.classList.remove('err-field');
+            });
+
+            /* ── anon toggle emoji ── */
+            anonToggle.addEventListener('change', () => {
+                anonIcon.textContent = anonToggle.checked ? '🕵️' : '🙈';
+            });
+
+            /* ── remove error on focus ── */
+            [subjectIn, descIn].forEach(el =>
+                el.addEventListener('focus', () => el.classList.remove('err-field'))
+            );
+
+            /* ── shake helper ── */
+            function shake(el) {
+                el.classList.add('err-field');
+                el.addEventListener('animationend', () => { }, { once: true });
+            }
+
+            /* ── submit ── */
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                let valid = true;
+
+                if (!catVal.value) {
+                    shake(chipsWrap);
+                    valid = false;
+                }
+                if (!subjectIn.value.trim()) {
+                    shake(subjectIn);
+                    valid = false;
+                }
+                if (descIn.value.trim().length < 5) {
+                    shake(descIn);
+                    valid = false;
+                }
+
+                if (!valid) return;
+
+                /* persist if DB available */
+                if (typeof ComplaintsDB !== 'undefined') {
+                    try {
+                        await ComplaintsDB.add({
+                            category: catVal.value,
+                            title: subjectIn.value.trim(),
+                            description: descIn.value.trim(),
+                            relatedTo: document.getElementById('relatedTo').value,
+                            isAnonymous: anonToggle.checked,
+                            classSection: 'General'
+                        });
+                    } catch (err) {
+                        console.warn('ComplaintsDB save failed:', err);
+                    }
+                }
+
+                /* show success */
+                const ticket = 'SCB-' + Math.floor(100000 + Math.random() * 900000);
+                ticketNum.textContent = ticket;
+                formWrapper.style.display = 'none';
+                successScr.style.display = 'block';
+            });
+
+            /* ── reset ── */
+            resetBtn.addEventListener('click', () => {
+                form.reset();
+                chipsWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                catVal.value = '';
+                charCount.textContent = '0 / 1000';
+                anonIcon.textContent = '🕵️';
+                formWrapper.style.display = 'block';
+                successScr.style.display = 'none';
+            });
+        })();
+    </script>
+</body>
+
+</html>

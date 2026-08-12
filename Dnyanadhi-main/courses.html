@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Courses – Dnyanadhi Institute</title>
+    <meta name="description" content="Browse all courses offered by Dnyanadhi Institute across subjects and levels." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .courses-page {
+            min-height: 100vh;
+        }
+
+        .courses-page-header {
+            padding: 110px 40px 48px;
+            background: linear-gradient(135deg, #fff7ed 0%, #fff 100%);
+            border-bottom: 1.5px solid #e8e0d8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .courses-page-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .courses-page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+
+        .courses-page-header p {
+            color: #6b5f54;
+            font-size: 1rem;
+        }
+
+        .cph-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .cph-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #6b5f54;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1.5px solid #e8e0d8;
+            background: #fff;
+            transition: all 0.2s;
+        }
+
+        .cph-back:hover {
+            border-color: #f97316;
+            color: #f97316;
+        }
+
+        .courses-filter-bar {
+            position: relative;
+            z-index: 1;
+            padding: 20px 40px;
+            background: #fff;
+            border-bottom: 1.5px solid #e8e0d8;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .courses-filter-bar .filter-select {
+            padding: 9px 14px;
+            background: #fafaf8;
+            border: 1.5px solid #e8e0d8;
+            border-radius: 10px;
+            color: #1c1917;
+            font-size: 0.875rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .courses-filter-bar .filter-select:focus {
+            border-color: #f97316;
+        }
+
+        .courses-count {
+            margin-left: auto;
+            font-size: 0.82rem;
+            color: #a89280;
+            font-weight: 600;
+        }
+
+        .courses-main {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 36px 40px;
+        }
+
+        .courses-dynamic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .course-card {
+            background: #fff;
+            border: 1.5px solid #e8e0d8;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(249, 115, 22, 0.14);
+            border-color: #fed7aa;
+        }
+
+        .course-banner {
+            height: 6px;
+            background: linear-gradient(90deg, #f97316, #c2410c);
+        }
+
+        .course-body {
+            padding: 22px;
+        }
+
+        .course-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .course-title {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #1c1917;
+        }
+
+        .course-desc {
+            font-size: 0.82rem;
+            color: #6b5f54;
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
+        .course-teacher {
+            font-size: 0.75rem;
+            color: #a89280;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .course-teacher span {
+            color: #f97316;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .course-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: #fff7ed;
+            color: #ea580c;
+            border: 1px solid #fed7aa;
+        }
+
+        .no-courses {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 80px 20px;
+            color: #a89280;
+        }
+
+        .no-courses .nc-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .no-courses h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #6b5f54;
+            margin-bottom: 8px;
+        }
+
+        .no-courses p {
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 900px) {
+            .courses-page-header {
+                padding: 100px 20px 36px;
+            }
+
+            .courses-filter-bar {
+                padding: 16px 20px;
+            }
+
+            .courses-main {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="courses-page">
+    <div class="bg-animated">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon" style="background:none; border:none;">
+                <img src="images/logo.png" alt="Dnyanadhi Institute Logo"
+                    style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <span class="brand-name">Dnyanadhi Institute</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login-student.html" class="btn-outline-sm">Student Login</a>
+            <a href="login-teacher.html" class="btn-primary-sm">Teacher Login</a>
+        </div>
+    </nav>
+
+    <!-- Page header -->
+    <div class="courses-page-header">
+        <div class="courses-page-inner">
+            <div class="cph-top">
+                <a href="index.html" class="cph-back">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 5l-7 7 7 7" />
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+            <h1>All <span class="gradient-text">Courses</span></h1>
+            <p>Browse courses created by our expert faculty. Updated regularly by teachers.</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="courses-filter-bar">
+        <select id="filterExam" class="filter-select">
+            <option value="all">All Exams</option>
+            <option>MHT-CET</option>
+            <option>NEET</option>
+            <option>JEE Main</option>
+            <option>Board Exams</option>
+        </select>
+        <select id="filterSubject" class="filter-select">
+            <option value="all">All Subjects</option>
+            <option>Mathematics</option>
+            <option>Chemistry</option>
+            <option>Physics</option>
+            <option>Biology</option>
+        </select>
+        <select id="filterLevel" class="filter-select">
+            <option value="all">All Levels</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+        <span class="courses-count" id="courseCount">Loading…</span>
+    </div>
+
+    <!-- Courses grid -->
+    <div class="courses-main">
+        <div class="courses-dynamic-grid" id="coursesGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top:auto;">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="brand-icon small" style="background:none; border:none;">
+                    <img src="images/logo.png" alt="Dnyanadhi Logo"
+                        style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                Dnyanadhi Institute
+            </div>
+            <p class="footer-copy">© 2026 Dnyanadhi Institute. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script src="js/app.js"></script>
+    <script src="js/courses.js"></script>
+</body>
+
+</html>
